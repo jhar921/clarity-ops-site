@@ -1,0 +1,76 @@
+---
+interface Props {
+  auditsCompleted: number;
+  hoursPerWeek: string;
+  satisfactionRate: string;
+  show?: boolean;
+}
+
+const {
+  auditsCompleted,
+  hoursPerWeek,
+  satisfactionRate,
+  show = true,
+} = Astro.props;
+---
+
+{show && (
+  <div class="metric-bar" data-reveal data-reveal-delay="0.4">
+    <div class="metric-bar-inner">
+      <span class="metric">
+        <strong>{auditsCompleted}</strong> audits completed
+      </span>
+      <span class="metric-sep" aria-hidden="true">·</span>
+      <span class="metric">
+        <strong>{hoursPerWeek} hrs/week</strong> saved on average
+      </span>
+      <span class="metric-sep" aria-hidden="true">·</span>
+      <span class="metric">
+        <strong>{satisfactionRate}</strong> satisfaction
+      </span>
+    </div>
+  </div>
+)}
+
+<style>
+  .metric-bar {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
+  }
+
+  .metric-bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+    row-gap: var(--space-sm);
+  }
+
+  .metric {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .metric strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .metric-sep {
+    color: var(--border);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  @media (max-width: 479px) {
+    .metric-sep {
+      display: none;
+    }
+    .metric {
+      flex-basis: 100%;
+    }
+  }
+</style>

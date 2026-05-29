@@ -1,0 +1,93 @@
+---
+interface Props {
+  cta?: { label: string; href: string };
+}
+
+const { cta = { label: 'Book your audit', href: '#booking' } } = Astro.props;
+---
+
+<header data-nav>
+  <div class="nav-inner container">
+    <!-- Wordmark -->
+    <a href="/" class="wordmark" aria-label="Clarity Ops — home">
+      <span class="wordmark-text">clarity ops</span>
+      <span class="wordmark-dot" aria-hidden="true"></span>
+    </a>
+
+    <!-- Primary CTA -->
+    <a href={cta.href} class="btn btn-primary nav-cta">
+      {cta.label}
+    </a>
+  </div>
+</header>
+
+<style>
+  header[data-nav] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    transition:
+      background-color 0.3s ease,
+      backdrop-filter 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  header[data-nav].is-scrolled {
+    background-color: rgba(247, 244, 236, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    transition: height 0.3s ease;
+  }
+
+  header[data-nav].is-scrolled .nav-inner {
+    height: 60px;
+  }
+
+  /* Wordmark */
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .wordmark-text {
+    line-height: 1;
+  }
+
+  .wordmark-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* Nav CTA — smaller than page CTAs */
+  .nav-cta {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  @media (max-width: 479px) {
+    .nav-cta {
+      display: none;
+    }
+  }
+</style>

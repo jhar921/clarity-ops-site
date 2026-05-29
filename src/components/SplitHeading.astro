@@ -1,0 +1,22 @@
+---
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+  delay?: number;
+  italic?: string; // words that should be italic (comma-separated)
+}
+
+const {
+  as: Tag = 'h2',
+  class: className = '',
+  delay = 0,
+} = Astro.props;
+---
+
+<Tag
+  class={className}
+  data-split-heading
+  data-delay={delay}
+>
+  <slot />
+</Tag>

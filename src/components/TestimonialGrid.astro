@@ -1,0 +1,101 @@
+---
+interface Testimonial {
+  name: string;
+  company: string;
+  role: string;
+  quote: string;
+}
+
+interface Props {
+  testimonials: Testimonial[];
+  enabled?: boolean;
+}
+
+const { testimonials = [], enabled = false } = Astro.props;
+
+// Section hides entirely at 0 testimonials — not a placeholder, just absent
+const shouldRender = enabled && testimonials.length > 0;
+const isSingle = testimonials.length <= 2;
+---
+
+{shouldRender && (
+  <section class="section" id="proof" aria-label="Client testimonials">
+    <div class="container">
+      <p class="eyebrow" data-reveal>What clients say</p>
+      <div
+        class:list={['testimonial-grid', { 'testimonial-grid--single': isSingle }]}
+        data-stagger
+      >
+        {testimonials.map((t) => (
+          <blockquote class="testimonial-card" data-stagger-item>
+            <p class="testimonial-quote">"{t.quote}"</p>
+            <footer class="testimonial-meta">
+              <strong class="testimonial-name">{t.name}</strong>
+              <span class="testimonial-role">{t.role}, {t.company}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .testimonial-grid {
+    margin-top: var(--space-xl);
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonial-grid--single {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+  }
+
+  .testimonial-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: var(--space-xl) var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    transition: border-color var(--dur-fast) ease;
+  }
+
+  .testimonial-card:hover {
+    border-color: var(--accent);
+  }
+
+  .testimonial-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 1.8vw, 22px);
+    line-height: 1.5;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .testimonial-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .testimonial-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .testimonial-role {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 767px) {
+    .testimonial-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

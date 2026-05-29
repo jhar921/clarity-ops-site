@@ -1,0 +1,190 @@
+# ====================================================
+# CLARITY OPS v2 — CONTENT SOURCE OF TRUTH
+# ====================================================
+# Edit this file to update all copy on the site.
+# Run `npm run build` then push to GitHub to deploy.
+#
+# HOW TO ADD A TESTIMONIAL:
+#   - testimonials: enabled: true
+#   - Add an item under testimonials: items:
+#     - name: "Jane Smith"
+#       company: "Smith Signs"
+#       role: "Owner"
+#       quote: "Jake found three hours a day I didn't know I was losing."
+#
+# HOW TO UPDATE THE PROOF BAR:
+#   - Change metrics.auditsCompleted, hoursPerWeek, satisfactionRate
+#
+# MONTHLY SLOT UPDATE:
+#   - Change monthlySlots.remaining and monthlySlots.month
+# ====================================================
+
+site:
+  title: "Clarity Ops — Workflow & AI Audit for Sign Companies"
+  description: "A 90-minute recorded Zoom audit for sign-company owners. Map your workflow. Name your bottleneck. Ship at least one fix before the call ends. Or you don't pay."
+  url: "https://clarity-ops-site.netlify.app"
+
+nav:
+  wordmark: "clarity ops"
+  cta:
+    label: "Book your audit"
+    href: "#booking"
+
+hero:
+  eyebrow: "90-minute workflow audit"
+  headline: "I'll find the bottleneck costing your sign company 10+ hours a week."
+  headlineAccent: "Guaranteed, or you don't pay."
+  subhead: "A recorded Zoom session that maps your workflow, names your biggest bottleneck, and ships at least one working fix before the hour ends."
+  cta:
+    label: "Book your audit"
+    href: "#booking"
+  guarantee: "No ROI found on the call = you don't pay. Full stop."
+  # Set videoEnabled: true once face-to-camera Loom is recorded
+  videoEnabled: false
+  videoUrl: ""
+
+metrics:
+  auditsCompleted: 3
+  hoursPerWeek: "5-15"
+  satisfactionRate: "100%"
+  showMetrics: true
+
+monthlySlots:
+  total: 4
+  remaining: 2
+  month: "June"
+
+pain:
+  headline: "You know this feeling."
+  subhead: "If you run a sign company, you've lived at least three of these."
+  transitional: "If that list hit a nerve, keep reading. This is exactly what the audit fixes."
+  isFor:
+    - "Jobs fall through the cracks between estimating and production"
+    - "You're the bottleneck for every decision — nothing moves without you"
+    - "Quoting takes 45 minutes when it should take 5"
+    - "Follow-up lives in your head, not a system"
+    - "You've hired people, but real delegation still doesn't stick"
+    - "You want to use AI but don't know where it actually fits your business"
+  notFor:
+    - "Pre-revenue or idea-stage businesses"
+    - "Looking for a generic tool recommendation list"
+    - "Want someone to build everything while you stay hands-off"
+    - "Not ready to look honestly at how your business actually runs"
+
+valueStack:
+  headline: "What you walk away with."
+  items:
+    - number: "01"
+      title: "A map of your entire job flow"
+      body: "A visual map of your business from lead to invoice, clear enough to hand to any new hire on day one."
+    - number: "02"
+      title: "Your #1 bottleneck named and ranked"
+      body: "Not a vague observation. A specific system failure, named by what it's costing you in time and money."
+    - number: "03"
+      title: "A prioritized action list"
+      body: "Ranked by ROI and effort. You know exactly what to fix first and what to safely ignore for now."
+    - number: "04"
+      title: "At least one fix shipped on the call"
+      body: "A script, template, automation, intake form, or tool swap that pays for the audit before the hour is up."
+    - number: "05"
+      title: "The full recording + 48-hour Loom recap"
+      body: "Every finding and recommendation documented. Rewatch it, share it with your team, hand it to a contractor."
+    - number: "06"
+      title: "A clear path forward"
+      body: "Next steps you can act on in the first 48 hours. No action plan that collects dust."
+
+testimonials:
+  enabled: false
+  items: []
+  # Add real testimonials after audits are delivered. Example:
+  # items:
+  #   - name: "John Smith"
+  #     company: "Smith Signs & Graphics"
+  #     role: "Owner"
+  #     quote: "Jake found three hours a day I didn't know I was losing. Paid for itself on the call."
+
+caseStudies:
+  items: []
+  # Example:
+  # items:
+  #   - before: "Quoting took 45 minutes per job"
+  #     after: "Quoting takes 8 minutes per job"
+  #     result: "12 hours per week saved"
+  #     company: "Mid-size fabrication shop, SoCal"
+
+offer:
+  price: 997
+  headline: "The Workflow & AI Audit"
+  subhead: "90 minutes on Zoom. Recorded. You keep everything."
+  items:
+    - "Live workflow mapping from lead intake to final invoice"
+    - "Your #1 growth bottleneck identified and named"
+    - "Top 3 most expensive manual processes ranked by ROI"
+    - "At least one quick win shipped before the call ends"
+    - "Full recording + 48-hour Loom recap with next steps"
+  guarantee: "No ROI found on the call = you don't pay. Full stop."
+  cta:
+    label: "Book your audit"
+    href: "#booking"
+
+frameworks:
+  headline: "The frameworks behind the work."
+  subhead: "Proven systems refined across dozens of engagements, plugged into modern AI tooling."
+  items:
+    - area: "Inbound marketing & trust"
+      framework: "Endless Customers"
+      author: "Marcus Sheridan"
+    - area: "Outbound sales & pipeline"
+      framework: "Fanatical Prospecting"
+      author: "Jeb Blount"
+    - area: "Onboarding & retention"
+      framework: "Never Lose a Customer Again"
+      author: "Joey Coleman"
+    - area: "Operations & automation"
+      framework: "Notion + Claude + n8n stack"
+      author: "Custom-built for sign companies"
+
+faq:
+  headline: "Questions."
+  items:
+    - question: "$997 for one call? That's steep."
+      answer: "How much does one lost job cost you? One week of your time on admin? One missed follow-up that became a competitor's win? The audit pays for itself before it ends, or you don't pay. That's not a slogan — it's the actual guarantee."
+    - question: "I've been burned by consultants before."
+      answer: "Fair. The guarantee is the answer: if I don't find at least one ROI win on the call, you don't pay. You also get the full recording and a written Loom recap with every finding documented. You leave with something concrete either way."
+    - question: "I'm too busy for a 90-minute call."
+      answer: "That's the problem we solve. Block the 90 minutes once. You'll get a week back from it — in documented processes, eliminated bottlenecks, and time you stop spending as the single point of failure for every decision."
+    - question: "How is this different from watching YouTube videos about AI?"
+      answer: "YouTube gives you general tips. I map your specific workflow and fix your specific bottleneck, live. The audit isn't a presentation. It's a live diagnostic of your actual business, followed by at least one working fix before the hour is up."
+    - question: "Do you only work with sign companies?"
+      answer: "For now, yes. Sign companies are where Clarity Ops is going deepest through 2026. The core examples, language, and workflow patterns are built around signage. If you run another service business doing $500k-$5M, reach out and we'll talk."
+  fitCallCta:
+    label: "Still have questions? Book a free 15-min fit call."
+    href: "#fit-call"
+
+leadCapture:
+  # Set enabled: true when the PDF checklist is created and the form embed URL is added
+  enabled: false
+  headline: "Not ready for the audit? Start here."
+  subhead: "Get the free checklist built from real sign-company audits."
+  resourceName: "The Sign-Company Workflow Checklist: 10 Bottlenecks That Cost You $5K+/Month"
+  ctaLabel: "Get the free checklist"
+  formEmbedUrl: ""
+
+footer:
+  headline: "90 minutes. Your biggest bottleneck named. At least one fix shipped. Or you don't pay."
+  cta:
+    label: "Book your audit"
+    href: "#booking"
+  guarantee: "No ROI found on the call = you don't pay. Full stop."
+  about: "Jake Hartson runs Clarity Ops out of Orange County, CA. He maps workflows for sign companies and helps owners build businesses that run without them as the bottleneck."
+  fitCall:
+    label: "Want to talk first? Book a free 15-min fit call."
+    href: "#fit-call"
+  legal: "2026 Clarity Ops. All rights reserved."
+
+booking:
+  # Replace with real Calendly or Cal.com link
+  primaryUrl: "https://calendly.com/jake-clarityops/audit"
+  fitCallUrl: "https://calendly.com/jake-clarityops/fit-call"
+  # Set useInlineEmbed: true once Calendly embed is tested and styled
+  useInlineEmbed: false

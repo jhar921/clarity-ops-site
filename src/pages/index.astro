@@ -1,0 +1,467 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import SplitHeading from '../components/SplitHeading.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+import MetricBar from '../components/MetricBar.astro';
+import TestimonialGrid from '../components/TestimonialGrid.astro';
+import content from '../data/content.yaml';
+
+const c = content as any;
+---
+
+<Layout title={c.site.title} description={c.site.description}>
+
+  <Nav cta={c.nav.cta} />
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <section class="hero section" id="home" aria-label="Hero">
+    <div class="container">
+      <!-- Honey accent line draws down on load -->
+      <div class="hero-line" data-hero-line aria-hidden="true"></div>
+
+      <p class="eyebrow hero-eyebrow" data-reveal>{c.hero.eyebrow}</p>
+
+      <SplitHeading as="h1" class="hero-headline" delay={0.1}>
+        {c.hero.headline}
+        <br /><em class="hero-italic">{c.hero.headlineAccent}</em>
+      </SplitHeading>
+
+      <ScrollReveal delay={0.2}>
+        <p class="hero-subhead">{c.hero.subhead}</p>
+      </ScrollReveal>
+
+      <ScrollReveal delay={0.3} class="hero-cta-group">
+        <a href={c.hero.cta.href} class="btn btn-primary hero-cta">
+          {c.hero.cta.label}
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <p class="guarantee-text">{c.hero.guarantee}</p>
+      </ScrollReveal>
+
+      {c.hero.videoEnabled && c.hero.videoUrl && (
+        <ScrollReveal delay={0.4} class="hero-video-wrap">
+          <div class="hero-video">
+            <iframe
+              src={c.hero.videoUrl}
+              title="Jake explains the Clarity Ops audit"
+              allow="autoplay; fullscreen"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </ScrollReveal>
+      )}
+
+      <MetricBar
+        auditsCompleted={c.metrics.auditsCompleted}
+        hoursPerWeek={c.metrics.hoursPerWeek}
+        satisfactionRate={c.metrics.satisfactionRate}
+        show={c.metrics.showMetrics}
+      />
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PAIN AMPLIFICATION
+  ════════════════════════════════════════════ -->
+  <section class="section pain-section" id="pain" aria-label="Who this is for">
+    <div class="container">
+      <ScrollReveal class="pain-header">
+        <p class="eyebrow">Sound familiar?</p>
+        <SplitHeading as="h2" class="section-headline">
+          {c.pain.headline}
+        </SplitHeading>
+        <p class="section-subhead">{c.pain.subhead}</p>
+      </ScrollReveal>
+
+      <div class="pain-columns" data-stagger>
+        <div class="pain-col" data-stagger-item>
+          <p class="pain-col-label">
+            <span class="pain-label-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="6" stroke="#FBBF24" stroke-width="1.5"/>
+                <path d="M4 7l2 2 4-4" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            This is you
+          </p>
+          <ul class="pain-list">
+            {c.pain.isFor.map((item: string) => (
+              <li class="pain-item pain-item--yes">
+                <span class="pain-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8l3.5 3.5L13 4.5" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="pain-col" data-stagger-item>
+          <p class="pain-col-label">
+            <span class="pain-label-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="6" stroke="var(--border)" stroke-width="1.5"/>
+                <path d="M5 5l4 4M9 5l-4 4" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            This isn't for you
+          </p>
+          <ul class="pain-list">
+            {c.pain.notFor.map((item: string) => (
+              <li class="pain-item pain-item--no">
+                <span class="pain-x" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M5 5l6 6M11 5l-6 6" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <ScrollReveal class="pain-transitional">
+        <p>{c.pain.transitional}</p>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       VALUE STACK
+  ════════════════════════════════════════════ -->
+  <section class="section value-section" id="value" aria-label="What you walk away with">
+    <div class="container">
+      <ScrollReveal class="value-header">
+        <p class="eyebrow">The deliverables</p>
+        <SplitHeading as="h2" class="section-headline">
+          {c.valueStack.headline}
+        </SplitHeading>
+      </ScrollReveal>
+
+      <div class="value-grid" data-stagger>
+        {c.valueStack.items.map((item: any) => (
+          <article class="value-card" data-stagger-item>
+            <span class="value-number" aria-hidden="true">{item.number}</span>
+            <div class="value-body">
+              <h3 class="value-title">{item.title}</h3>
+              <p class="value-desc">{item.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SOCIAL PROOF
+       TestimonialGrid hides itself at 0 items
+  ════════════════════════════════════════════ -->
+  <TestimonialGrid
+    testimonials={c.testimonials.items}
+    enabled={c.testimonials.enabled}
+  />
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER SKELETON (Sessions 2-3 complete this)
+  ════════════════════════════════════════════ -->
+  <footer class="footer-skeleton zone-dark" aria-label="Footer">
+    <div class="container">
+      <p class="eyebrow">Ready?</p>
+      <p class="footer-headline">{c.footer.headline}</p>
+      <a href={c.footer.cta.href} class="btn btn-primary footer-cta">
+        {c.footer.cta.label}
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <p class="guarantee-text">{c.footer.guarantee}</p>
+      <p class="footer-legal">{c.footer.legal}</p>
+    </div>
+  </footer>
+
+</Layout>
+
+<style>
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    padding-top: calc(72px + var(--space-2xl));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    width: 2px;
+    height: 100%;
+    background-color: var(--accent);
+    transform-origin: top center;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-headline {
+    max-width: 900px;
+    margin-bottom: var(--space-xl);
+  }
+
+  .hero-italic {
+    font-style: italic;
+  }
+
+  .hero-subhead {
+    font-size: clamp(18px, 1.8vw, 24px);
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.5;
+    margin-bottom: var(--space-xl);
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .hero-cta {
+    font-size: 17px;
+    padding: 16px 32px;
+  }
+
+  .hero-video-wrap {
+    margin-top: var(--space-2xl);
+    max-width: 720px;
+  }
+
+  .hero-video {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .hero-video iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ── SHARED SECTION ─────────────────────────────────── */
+  .section-headline {
+    max-width: 700px;
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-subhead {
+    font-size: clamp(17px, 1.6vw, 20px);
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.5;
+  }
+
+  /* ── PAIN ───────────────────────────────────────────── */
+  .pain-section {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pain-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .pain-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .pain-col-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  .pain-label-icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .pain-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .pain-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.5;
+  }
+
+  .pain-item--yes { color: var(--ink); }
+  .pain-item--no  { color: var(--muted); }
+
+  .pain-check,
+  .pain-x {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .pain-transitional {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+    max-width: 640px;
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 767px) {
+    .pain-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ── VALUE ──────────────────────────────────────────── */
+  .value-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .value-card {
+    padding: var(--space-xl) var(--space-lg);
+    background-color: var(--bg);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-lg);
+    align-items: start;
+    transition: background-color var(--dur-fast) ease;
+  }
+
+  .value-card:hover {
+    background-color: var(--surface);
+  }
+
+  /* Remove right border on even cards (right column) */
+  .value-card:nth-child(2n) {
+    border-right: none;
+  }
+
+  /* Remove bottom border on last two cards */
+  .value-card:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  .value-number {
+    font-family: var(--font-serif);
+    font-size: clamp(42px, 5vw, 80px);
+    font-weight: 700;
+    line-height: 0.85;
+    color: var(--accent);
+    transform: rotate(-3deg);
+    display: block;
+    user-select: none;
+    min-width: 56px;
+    text-align: center;
+  }
+
+  .value-title {
+    font-family: var(--font-sans);
+    font-size: clamp(15px, 1.3vw, 18px);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+  }
+
+  .value-desc {
+    font-size: clamp(14px, 1.1vw, 16px);
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 767px) {
+    .value-grid {
+      grid-template-columns: 1fr;
+    }
+    .value-card {
+      border-right: none;
+    }
+    .value-card:nth-last-child(-n+2) {
+      border-bottom: 1px solid var(--border);
+    }
+    .value-card:last-child {
+      border-bottom: none;
+    }
+    .value-number {
+      font-size: 42px;
+    }
+  }
+
+  /* ── FOOTER SKELETON ────────────────────────────────── */
+  .footer-skeleton {
+    padding-block: var(--space-2xl);
+  }
+
+  .footer-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 700px;
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-xl);
+    color: var(--bg);
+  }
+
+  .footer-cta {
+    font-size: 17px;
+    padding: 16px 32px;
+    margin-bottom: var(--space-sm);
+  }
+
+  .footer-legal {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #4A4A4A;
+    margin-top: var(--space-2xl);
+  }
+</style>
